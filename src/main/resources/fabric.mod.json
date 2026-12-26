@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "starfall",
+	"version": "${version}",
+	"name": "Starfall Scepter · 星临权杖",
+	"description": "A cosmos-shattering scepter. Right-click to open a crown of 13 abyssal eyes and tear the earth (星临), paint a 360-degree 3D Van Gogh Starry Night sky while meteors carve craters (星陨), then collapse everything into a 1500 x 1500 block annihilation burst that removes even bedrock (星海归寂). Built for Minecraft 26.3.",
+	"authors": [
+		"ZCode"
+	],
+	"contact": {},
+	"license": "GPL-3.0-or-later",
+	"icon": "assets/starfall/icon.png",
+	"environment": "*",
+	"mixins": [
+		"starfall.mixins.json"
+	],
+	"entrypoints": {
+		"main": [
+			"com.starfall.Starfall"
+		],
+		"client": [
+			"com.starfall.client.StarfallClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
