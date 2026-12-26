@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "E": "starfall:infinite_energy",
-    "C": "minecraft:command_block",
-    "D": "minecraft:diamond_block",
+    "F": "starfall:finality_core",
+    "B": "minecraft:command_block",
     "S": "minecraft:stick"
   },
   "pattern": [
     " E ",
-    " C ",
-    "DSD"
+    " F ",
+    "BSB"
   ],
   "result": {
     "id": "starfall:starfall_scepter"
