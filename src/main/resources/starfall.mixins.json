@@ -6,7 +6,8 @@
     "ServerPlayerMixin",
     "ResultSlotMixin",
     "CraftingMenuMixin",
-    "InventoryMenuMixin"
+    "InventoryMenuMixin",
+    "AbstractContainerMenuMixin"
   ],
   "injectors": {
     "defaultRequire": 1
