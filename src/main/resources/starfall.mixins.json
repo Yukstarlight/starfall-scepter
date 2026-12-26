@@ -3,7 +3,10 @@
   "package": "com.starfall.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ServerPlayerMixin"
+    "ServerPlayerMixin",
+    "ResultSlotMixin",
+    "CraftingMenuMixin",
+    "InventoryMenuMixin"
   ],
   "injectors": {
     "defaultRequire": 1

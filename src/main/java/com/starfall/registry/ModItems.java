@@ -1,6 +1,7 @@
 package com.starfall.registry;
 
 import com.starfall.Starfall;
+import com.starfall.item.DamagedSpawnEggItem;
 import com.starfall.item.StarfallScepterItem;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
@@ -22,6 +23,7 @@ public final class ModItems {
 	public static final ResourceKey<Item> COMMAND_INGOT_KEY = ResourceKey.create(Registries.ITEM, Starfall.id("command_ingot"));
 	public static final ResourceKey<Item> ABYSSAL_BEHEMOTH_SPAWN_EGG_KEY = ResourceKey.create(Registries.ITEM, Starfall.id("abyssal_behemoth_spawn_egg"));
 	public static final ResourceKey<Item> FINAL_WATCHER_SPAWN_EGG_KEY = ResourceKey.create(Registries.ITEM, Starfall.id("final_watcher_spawn_egg"));
+	public static final ResourceKey<Item> DAMAGED_SPAWN_EGG_KEY = ResourceKey.create(Registries.ITEM, Starfall.id("damaged_spawn_egg"));
 
 	public static final Item STARFALL_SCEPTER = Registry.register(
 			BuiltInRegistries.ITEM,
@@ -81,6 +83,15 @@ public final class ModItems {
 					.component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.FINAL_WATCHER, new CompoundTag())))
 	);
 
+	/** 损坏的刷怪蛋: 50% chance result when crafting either boss spawn egg; cannot spawn anything. */
+	public static final Item DAMAGED_SPAWN_EGG = Registry.register(
+			BuiltInRegistries.ITEM,
+			DAMAGED_SPAWN_EGG_KEY,
+			new DamagedSpawnEggItem(new Item.Properties()
+					.setId(DAMAGED_SPAWN_EGG_KEY)
+					.rarity(Rarity.UNCOMMON))
+	);
+
 	private ModItems() {
 	}
 
@@ -91,6 +102,7 @@ public final class ModItems {
 					output.accept(FINALITY_CORE);
 					output.accept(INFINITE_ENERGY);
 					output.accept(COMMAND_INGOT);
+					output.accept(DAMAGED_SPAWN_EGG);
 				});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS)
 				.register(output -> {

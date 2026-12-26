@@ -35,5 +35,7 @@
   "item.starfall.abyssal_behemoth_spawn_egg": "Abyssal Behemoth Spawn Egg",
   "item.starfall.final_watcher_spawn_egg": "Final Watcher Spawn Egg",
   "entity.starfall.abyssal_behemoth": "Abyssal Behemoth",
-  "entity.starfall.final_watcher": "Final Watcher"
+  "entity.starfall.final_watcher": "Final Watcher",
+  "item.starfall.damaged_spawn_egg": "Damaged Spawn Egg",
+  "item.starfall.damaged_spawn_egg.tooltip": "50% chance result when crafting a boss spawn egg; unusable"
 }

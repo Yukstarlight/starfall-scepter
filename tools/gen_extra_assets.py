@@ -180,6 +180,33 @@ def make_spawn_egg(name, base, shade, spots, eye=False):
     img.save(os.path.join(ITEM_DIR, name + ".png"))
 
 
+
+def make_damaged_spawn_egg():
+    """A cracked, ashen spawn egg (50% failure result when crafting boss spawn eggs)."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    rows = {
+        1: (7, 8), 2: (6, 9), 3: (5, 10), 4: (5, 10), 5: (4, 11), 6: (4, 11), 7: (3, 12), 8: (3, 12),
+        9: (3, 12), 10: (3, 12), 11: (3, 12), 12: (4, 11), 13: (4, 11), 14: (5, 10), 15: (6, 9)
+    }
+    base, shade, chip = (104, 94, 86), (46, 40, 38), (168, 156, 138)
+    for y, (x0, x1) in rows.items():
+        for x in range(x0, x1 + 1):
+            t = (x - x0) / max(1, (x1 - x0))
+            edge = min(x - x0, x1 - x)
+            c = shade if edge == 0 else tuple(int(base[k] + (shade[k] - base[k]) * (1.0 - t) * 0.75) for k in range(3))
+            d.point((x, y), fill=(c[0], c[1], c[2], 255))
+    # A missing chipped corner and a zig-zag crack running down the shell.
+    for (x, y) in [(10, 3), (10, 4), (11, 4)]:
+        d.point((x, y), fill=(0, 0, 0, 0))
+    for (x, y) in [(8, 3), (7, 4), (8, 4), (8, 5), (7, 6), (8, 6), (9, 7), (8, 8), (9, 9), (8, 10), (9, 11), (10, 12), (11, 13)]:
+        d.point((x, y), fill=(20, 16, 16, 255))
+    d.point((6, 5), fill=chip + (255,))
+    d.point((5, 8), fill=chip + (255,))
+    d.point((9, 12), fill=(66, 58, 52, 255))
+    img.save(os.path.join(ITEM_DIR, "damaged_spawn_egg.png"))
+
+
 # ----------------------------------------------------------------------------- entity textures
 
 CYAN = (0.35, 0.92, 1.0)
@@ -334,14 +361,15 @@ def main():
     make_command_ingot()
     make_spawn_egg("abyssal_behemoth_spawn_egg", (14, 26, 54), (4, 8, 20),
                    [(5, 5, (80, 210, 250)), (10, 7, (80, 210, 250)), (6, 10, (40, 120, 190)), (9, 12, (80, 210, 250)), (11, 4, (40, 120, 190))])
+    make_damaged_spawn_egg()
     make_spawn_egg("final_watcher_spawn_egg", (46, 22, 84), (16, 8, 34),
                    [(5, 5, (255, 205, 100)), (10, 8, (255, 205, 100)), (4, 10, (150, 110, 220)), (10, 12, (255, 205, 100)), (7, 3, (150, 110, 220))], eye=True)
     make_abyssal_behemoth()
     make_final_watcher()
 
     # preview sheet for quick inspection
-    names = ["finality_core", "infinite_energy", "command_ingot", "abyssal_behemoth_spawn_egg", "final_watcher_spawn_egg"]
-    sheet = Image.new("RGBA", (5 * 132, 132), (30, 30, 36, 255))
+    names = ["finality_core", "infinite_energy", "command_ingot", "abyssal_behemoth_spawn_egg", "final_watcher_spawn_egg", "damaged_spawn_egg"]
+    sheet = Image.new("RGBA", (len(names) * 132, 132), (30, 30, 36, 255))
     for i, n in enumerate(names):
         im = Image.open(os.path.join(ITEM_DIR, n + ".png")).resize((128, 128), Image.NEAREST)
         sheet.alpha_composite(im, (i * 132 + 2, 2))

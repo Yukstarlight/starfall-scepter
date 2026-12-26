@@ -35,5 +35,7 @@
   "item.starfall.abyssal_behemoth_spawn_egg": "深渊巨兽刷怪蛋",
   "item.starfall.final_watcher_spawn_egg": "终焉守望者刷怪蛋",
   "entity.starfall.abyssal_behemoth": "深渊巨兽",
-  "entity.starfall.final_watcher": "终焉守望者"
+  "entity.starfall.final_watcher": "终焉守望者",
+  "item.starfall.damaged_spawn_egg": "损坏的刷怪蛋",
+  "item.starfall.damaged_spawn_egg.tooltip": "合成 BOSS 刷怪蛋时有 50% 概率得到它，无法使用"
 }
