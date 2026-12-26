@@ -22,6 +22,7 @@ public final class Starfall implements ModInitializer {
 		ModComponents.initialize();
 		com.starfall.registry.ModEntities.initialize();
 		ModItems.initialize();
+		com.starfall.registry.ModLoot.initialize();
 		StarfallNetworking.initialize();
 		StarfallCastManager.initialize();
 		MegaDestruction.initialize();
